@@ -4,4 +4,8 @@ const filters=document.querySelectorAll('[data-filter]'),cards=document.querySel
 filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cards.forEach((card,i)=>card.hidden=!(b.dataset.filter==='all'||(b.dataset.filter==='free'&&i===0)||(b.dataset.filter==='paid'&&i===1)))}));
 
 // Keep previously shared homepage section URLs working.
-if (location.pathname==='/'||location.pathname.endsWith('/index.html')) { const target={ '#diagnosis':'consulting.html', '#process':'consulting.html#process', '#products':'products.html', '#work':'work.html', '#about':'about.html', '#faq':'consulting.html#faq' }[location.hash]; if (typeof target==='string') location.replace(target); }
+if (location.pathname==='/'||location.pathname.endsWith('/index.html')) { const targets={ '#diagnosis':'/consulting', '#process':'/consulting#process', '#products':'/products', '#work':'/work', '#about':'/about', '#faq':'/consulting#faq' }; const target=Object.hasOwn(targets,location.hash)?targets[location.hash]:null; if(target){const url=new URL(target,location.origin);url.search=location.search;location.replace(url.href);} }
+
+// Fallback for static hosts that serve a legacy filename directly.
+const legacyPaths={'/index.html':'/','/about.html':'/about','/consulting.html':'/consulting','/products.html':'/products','/work.html':'/work','/resources.html':'/resources','/contact.html':'/contact','/business-info.html':'/business-info','/terms.html':'/terms','/refund-policy.html':'/refund-policy'};
+if(Object.hasOwn(legacyPaths,location.pathname)){const cleanUrl=new URL(legacyPaths[location.pathname],location.origin);cleanUrl.search=location.search;cleanUrl.hash=location.hash;history.replaceState(history.state,'',cleanUrl.href);}
