@@ -36,6 +36,8 @@ function render(focus = false) {
     const choice = ["radio", "checkbox"].includes(type),
       wrap = document.createElement(choice ? "fieldset" : "div");
     wrap.className = "field";
+    wrap.dataset.key = key;
+    if(choice||type==="textarea") wrap.classList.add("wide");
     const label = document.createElement(choice ? "legend" : "label");
     label.textContent = title + (required && !title.includes("*") ? " *" : "");
     if (!choice) label.htmlFor = key;
@@ -93,8 +95,10 @@ function render(focus = false) {
     }
     container.append(wrap);
   }
+  syncConditional();
+  document.querySelector("#step-list").replaceChildren(...steps.map((s,i)=>{const el=document.createElement("div");el.className="step-item"+(i===step?" active":i<step?" done":"");if(i===step)el.setAttribute("aria-current","step");el.textContent=s.title;return el;}));
   back.hidden = step === 0;
-  next.textContent = step === 5 ? "إرسال البريف ✓" : "التالي ←";
+  next.textContent = step === 5 ? "إرسال البريف ✓" : "التالي";
   error.textContent = "";
   if (focus) heading.focus();
 }
@@ -106,8 +110,9 @@ container.addEventListener("change", (e) => {
       error.textContent = "اختار هدفين بحد أقصى عشان نحدد الأولوية.";
     } else error.textContent = "";
   }
-  collect();
+  collect(); syncConditional();
 });
+function syncConditional(){for(const [key,show] of [["sectorOther",container.querySelector("#sector")?.value==="مجال آخر"],["goalOther",!!container.querySelector('[name="goals"][value="هدف آخر"]:checked')]]){const el=container.querySelector(`[data-key="${key}"]`);if(el){el.hidden=!show;if(!show){const input=el.querySelector("input,textarea,select");if(input)input.value="";delete answers[key];}}}}
 back.addEventListener("click", () => {
   if (busy) return;
   collect();
