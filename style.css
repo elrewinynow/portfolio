@@ -2026,3 +2026,32 @@ select {
 .legal-document .legal-section-body a {
   overflow-wrap: anywhere;
 }
+
+/* Digital products */
+.products-section { background: var(--white); border-top: 1px solid var(--border); }
+.product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; max-width: 1060px; margin-inline: auto; }
+.product-card { display: flex; flex-direction: column; min-width: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 12px 35px rgba(11,31,58,.05); }
+.product-cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: var(--cream); }
+.product-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 25px 28px 28px; }
+.product-type { display: inline-block; padding: 4px 12px; border-radius: 8px; color: var(--navy); background: var(--cream-2); font-size: .78rem; font-weight: 800; }
+.product-free { color: #166534; background: #e8f5eb; }
+.product-body h3 { color: var(--navy); font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.6; margin: 12px 0 8px; }
+.product-body p { color: var(--muted); font-size: .9rem; margin: 0 0 24px; }
+.product-body .btn { margin-top: auto; }
+.final-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn-outline-light { border-color: var(--white); color: var(--white); background: transparent; }
+.btn-outline-light:hover { background: var(--navy); border-color: var(--navy); }
+.home-page .main-nav { gap: 20px; }
+.home-page .main-nav a { white-space: nowrap; }
+@media (max-width: 980px) {
+  .home-page .nav-container { flex-wrap: wrap; gap: 4px 16px; padding-block: 8px; }
+  .home-page .main-nav { display: flex; order: 3; flex: 1 0 100%; width: 100%; min-width: 0; justify-content: flex-start; overflow-x: auto; padding-block: 4px 8px; gap: 16px; }
+  .home-page .main-nav a { font-size: .78rem; }
+  html:has(.home-page) { scroll-padding-top: 135px; }
+}
+@media (max-width: 640px) {
+  .product-grid { grid-template-columns: 1fr; gap: 20px; }
+  .product-body { padding: 20px; }
+  .final-cta-actions { flex-direction: column; }
+  .final-cta-actions .btn { width: 100%; }
+}
