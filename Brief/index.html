@@ -10,33 +10,23 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/Brief/brief.css" />
-    <script type="module" src="/Brief/brief.js"></script>
+    <link rel="stylesheet" href="/Brief/brief.css?v=2" />
+    <script type="module" src="/Brief/brief.js?v=2"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  
 </head>
   <body>
-    <header>
-      <a href="/" aria-label="أحمد الرويني — الرئيسية"
-        ><img
-          src="/images/elrewiny-logo.png"
-          alt="أحمد الرويني"
-          width="65" /></a
-      ><a href="https://elrewinynow.nzmly.com/l/hAfGMhHyxz">تفاصيل الجلسة ↗</a>
-    </header>
+    <header><a class="brand" href="/" aria-label="أحمد الرويني — الرئيسية"><img src="/images/elrewiny-logo.png" alt="" width="54"><span>أحمد الرويني<small>MARKETING STRATEGY</small></span></a><a class="preview-label" href="https://elrewinynow.nzmly.com/l/hAfGMhHyxz">تفاصيل الجلسة ↗</a></header>
     <main>
-      <div class="intro">
-        <span class="eyebrow">قبل ما نتقابل · ٣–٥ دقائق</span>
+      <div class="intro"><div class="intro-inner">
+        <span class="eyebrow">بريف جلسة التشخيص · قبل ما نتقابل · ٣–٥ دقائق</span>
         <h1>خلّينا نفهم <em>نشاطك.</em></h1>
-        <p>
-          النموذج ده هيساعدني أفهم نشاطك ووضعك التسويقي قبل الجلسة، عشان نستخدم
-          وقتنا في مناقشة التحدي والأولويات. جاوب على المتاح، وسيب أي سؤال مش
-          واضح. النموذج مش طلب تنفيذ حملة أو تصميم.
-        </p>
+        <p>شارك المعلومات الأساسية عن نشاطك ووضعك التسويقي قبل الجلسة عشان نركز على التحديات والأولويات ونستفيد من وقتنا. جاوب على المتاح، والنموذج مش طلب تنفيذ حملة أو تصميم.</p>
         <div class="facts">
           جلسة أونلاين ٦٠ دقيقة <span>•</span> فهم المشكلة وترتيب الأولويات
         </div>
-      </div>
+      </div></div>
       <noscript>فعّل JavaScript لملء النموذج والتنقل بين الخطوات.</noscript>
       <section id="wizard" aria-label="بريف التشخيص">
         <div class="progress-head">
@@ -48,9 +38,8 @@
           value="1"
           aria-label="التقدم في النموذج"
         ></progress>
-        <p class="hint">
-          الأسئلة بعلامة * فقط مطلوبة. إجاباتك بتفضل موجودة عند الرجوع بين
-          الخطوات داخل الصفحة.
+        <div class="step-list" id="step-list" aria-label="مراحل النموذج"></div><p class="hint">
+          الحقول المميزة بـ * مطلوبة. إجاباتك بتفضل موجودة أثناء التنقل بين الخطوات.
         </p>
         <form id="brief-form" novalidate>
           <div id="fields"></div>
@@ -64,17 +53,16 @@
           </div>
           <p id="error" role="alert" tabindex="-1"></p>
           <div class="actions">
-            <button type="button" id="back" class="secondary">→ السابق</button
-            ><button type="submit" id="next">التالي ←</button>
+            <button type="button" id="back" class="secondary">السابق</button
+            ><button type="submit" id="next">التالي</button>
           </div>
         </form>
         <p class="privacy">
-          هنستخدم بياناتك للتحضير للجلسة والتواصل معاك بخصوصها. اكتب روابط عامة
-          فقط، ومن غير كلمات مرور أو بيانات دخول أو بيانات شخصية لعملائك.
+          هنستخدم بياناتك للتحضير للجلسة والتواصل معاك بخصوصها. اكتب روابط عامة فقط، ومن غير كلمات مرور أو بيانات دخول أو بيانات شخصية لعملائك.
         </p>
       </section>
       <section id="success" hidden tabindex="-1">
-        <span class="eyebrow">تم الإرسال ✓</span>
+        <div class="success-symbol" aria-hidden="true">✓</div><span class="eyebrow">تم الإرسال ✓</span>
         <h2>بياناتك وصلت، شكرًا ليك.</h2>
         <p>
           هراجع البريف قبل الجلسة عشان نركز على التحدي والأولويات. إرسال البريف
@@ -87,8 +75,7 @@
         ><a href="/">العودة للموقع</a>
       </section>
     </main>
-    <footer>
-      أحمد الرويني · التشخيص يبدأ بفهم المشكلة <a href="/">العودة للموقع</a>
-    </footer>
+    <footer><span>أحمد الرويني · جلسة التشخيص التسويقي</span><a href="/">العودة للموقع</a></footer>
   </body>
 </html>
+
