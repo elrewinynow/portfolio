@@ -66,12 +66,14 @@ function card(row) {
   time.dateTime = row.submitted_at;
   time.textContent = date(row.submitted_at);
   meta.append(badge, time);
-  text.append(title, name, contact, meta);
+  text.className = "brief-name";
+  text.append(title, name);
+  contact.className = "brief-contact";
   const button = document.createElement("button");
   button.className = "secondary";
-  button.textContent = "مراجعة البريف ←";
+  button.textContent = "عرض البريف";
   button.addEventListener("click", () => openDetail(row.id));
-  article.append(text, button);
+  article.append(text, contact, meta, button);
   return article;
 }
 async function load(append = false) {
@@ -316,3 +318,9 @@ try {
 $('logout').addEventListener('click',async()=>{if(dirty&&!confirm('عندك ملاحظات غير محفوظة. تخرج؟'))return;try{await api('/auth/logout',{method:'POST',headers:{'X-Requested-With':'brief-dashboard'}});location.assign('/login');}catch(e){alert(e.message);}});
 
 $('export-excel').addEventListener('click',async()=>{const button=$('export-excel');button.disabled=true;showMessage('جاري تجهيز ملف Excel…');try{const body=await (await api('/api/export.json?'+params())).json();const {makeWorkbook}=await import('./excel-export.js');const bytes=await makeWorkbook(body.rows);const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download='briefs.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showMessage('تم تجهيز ملف Excel للردود المطابقة للبحث الحالي.');}catch(e){showMessage(e.message);}finally{button.disabled=false;}});
+
+
+// Presentation-only navigation; existing load/filter functions remain the source of truth.
+function syncNavigation(){const current = $("filter-status").value;document.querySelectorAll("[data-filter]").forEach(el=>{const active=el.dataset.filter===current;el.classList.toggle("active",active);if(el.hasAttribute("aria-pressed"))el.setAttribute("aria-pressed",String(active));});}
+document.querySelectorAll("[data-filter]").forEach(el=>el.addEventListener("click",()=>{$("filter-status").value=el.dataset.filter;syncNavigation();load();}));
+$("filter-status").addEventListener("change",syncNavigation);syncNavigation();
