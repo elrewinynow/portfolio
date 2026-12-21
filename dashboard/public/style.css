@@ -568,3 +568,29 @@ body{font-size:16px;line-height:1.7}
 @media(max-width:1050px){.dashboard-v2{grid-template-columns:195px minmax(0,1fr)}.dashboard-v2 main{padding:23px 18px}.stat-card{padding:13px 10px}.list-heading,.brief-card{gap:10px;grid-template-columns:minmax(110px,1.2fr) minmax(100px,1fr) minmax(115px,1fr) 100px}.brief-card{padding:14px}.list-heading{padding:12px 14px}}
 @media(max-width:850px){.dashboard-v2{display:block}.admin-sidebar{height:auto;position:static;padding:14px 15px;gap:12px}.admin-sidebar .identity small{display:block}.admin-nav{flex-direction:row;flex-wrap:wrap}.nav-label{display:none}.sidebar-footer{margin:0;padding:8px 0 0}.nav-item{min-height:40px;padding:8px 10px}.admin-topbar{height:auto;padding:12px 15px}.detail-grid{grid-template-columns:1fr}.review{position:static}.login-cover{padding:30px}}
 @media(max-width:600px){.dashboard-v2 main{padding:18px 13px}.admin-topbar .top-title{font-size:12px;flex-wrap:wrap}.account{gap:4px}.account #owner{font-size:11px;overflow-wrap:anywhere}.account #logout{font-size:12px;min-height:38px}.dashboard-v2 .intro h1{font-size:23px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card:first-child{grid-column:1/-1;display:flex;flex-direction:row;justify-content:space-between;align-items:center}.stat-card{padding:12px}.stat-card strong{font-size:25px}.toolbar{padding:15px}.toolbar-actions{gap:6px}.toolbar-actions button,.export-menu summary{font-size:13px}.filters label{font-size:13px}#filters{grid-template-columns:minmax(0,1fr) auto;padding:0 15px 13px}.search{grid-column:1/-1}.list-heading{display:none}.brief-list{padding:0 12px;gap:9px}.brief-card{grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:10px;padding:12px;gap:10px}.brief-card:last-child{border-bottom:1px solid var(--border)}.brief-name{grid-column:1/-1}.brief-card .brief-contact{grid-column:1/-1;text-align:right}.brief-card .card-meta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}.brief-card button{grid-column:1/-1;width:100%}#list-state{padding:10px 15px}#detail{padding:15px}.answer-group dl{grid-template-columns:1fr}.login-v2{grid-template-columns:1fr}.login-cover{padding:24px;gap:16px}.login-cover h1{font-size:31px;margin:10px 0}.login-cover p{font-size:14px;margin:0}.login-cover>small{display:none}.login-v2 main{padding:18px}.login-card{padding:24px}.login-card h2{font-size:23px}}
+
+/* Keep the login's two panels in the same full-height row, even when the
+   host injects another body child (e.g. an installed-app security frame). */
+.login-v2 {
+  min-height: 100vh;
+  min-height: 100dvh;
+  grid-template-rows: minmax(100vh, auto);
+  grid-template-rows: minmax(100dvh, auto);
+  align-content: start;
+}
+.login-v2 > .login-cover {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.login-v2 > main {
+  grid-area: 1 / 2;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .login-v2 {
+    grid-template-rows: auto 1fr;
+  }
+  .login-v2 > main {
+    grid-area: 2 / 1;
+  }
+}
