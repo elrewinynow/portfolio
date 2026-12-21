@@ -27,7 +27,7 @@
   <style>
 /* Homepage benchmarking update — scoped to homepage */
 .home-page .hero-name { color: #8a4b00; font-size: 1rem; font-weight: 800; margin: 0 0 3px; }
-.home-page .hero-role { display: block; color: var(--muted); font-size: .83rem; font-weight: 700; margin-bottom: 18px; }
+.home-page .hero-role { display: block; text-align: right; color: var(--muted); font-size: .83rem; font-weight: 700; margin-bottom: 18px; }
 .home-page .main-nav { gap: 16px; }
 .home-page .main-nav a:hover,.home-page .text-link,.home-page .section-label:not(.light) { color: #985600; }
 .home-page .hero h1 span { color: #bc6900; }
@@ -76,7 +76,7 @@
 .home-page .footer-business,.home-page .footer-location,.home-page .footer-brand p,.home-page .footer-copyright { color: #d0dae7; }
 .home-page .footer-column a:hover,.home-page .footer-policy-links a:hover { color: #ffc46c; }
 @media(max-width:1100px) { .home-page .main-nav { gap: 10px; } .home-page .main-nav a { font-size: .82rem; } }
-@media(max-width:980px) { .home-page .nav-container { gap: 2px 12px; } .home-page .main-nav { gap: 5px 8px; justify-content: center; flex-wrap: wrap; overflow: visible; padding-block: 4px; } .home-page .main-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 2px 5px; } html:has(.home-page) { scroll-padding-top: 190px; } .home-page .hero-name { font-size: .95rem; } }
+@media(max-width:980px) { .home-page .nav-container { gap: 2px 12px; } .home-page .main-nav { gap: 5px 8px; justify-content: center; flex-wrap: wrap; overflow: visible; padding-block: 4px; } .home-page .main-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 2px 5px; } html:has(.home-page) { scroll-padding-top: 190px; } .home-page .hero-name { font-size: .95rem; } .home-page .hero-role { text-align: center; } }
 @media(max-width:640px) { .home-page .audience-grid,.home-page .work-grid,.home-page .fit-grid,.home-page .sample-grid { grid-template-columns: minmax(0,1fr); } .home-page .hero { padding-top: 29px; } .home-page .hero h1 { font-size: clamp(2rem,9vw,3.4rem); letter-spacing: -.3px; } .home-page .hero-actions { margin-top: 22px; } .home-page .hero-points { margin-top: 17px; } .home-page .hero-grid { gap: 32px; } .home-page .audience-section { padding: 48px 0; } .home-page .audience-card,.home-page .work-card,.home-page .sample-summary { padding: 20px; } .home-page .hero-role { white-space: normal; } .home-page .footer-column a,.home-page .footer-policy-links a { min-height: 40px; } }
 @media(prefers-reduced-motion:reduce) { html:has(.home-page) { scroll-behavior: auto; } .home-page * { transition: none !important; } }
   .home-page .mobile-menu-toggle { display: none; background: white; color: var(--navy); border: 1px solid var(--border); border-radius: 10px; font-weight: 700; min-height: 44px; padding-inline: 12px; cursor: pointer; }
