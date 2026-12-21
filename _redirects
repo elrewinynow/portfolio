@@ -3,7 +3,8 @@
 /consulting.html /consulting 301
 /products.html /products 301
 /work.html /work 301
-/resources.html /resources 301
+/resources.html /products 301
+/resources /products 301
 /contact.html /contact 301
 /business-info.html /business-info 301
 /terms.html /terms 301

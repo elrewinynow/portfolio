@@ -9,3 +9,6 @@ if (location.pathname==='/'||location.pathname.endsWith('/index.html')) { const 
 // Fallback for static hosts that serve a legacy filename directly.
 const legacyPaths={'/index.html':'/','/about.html':'/about','/consulting.html':'/consulting','/products.html':'/products','/work.html':'/work','/resources.html':'/resources','/contact.html':'/contact','/business-info.html':'/business-info','/terms.html':'/terms','/refund-policy.html':'/refund-policy'};
 if(Object.hasOwn(legacyPaths,location.pathname)){const cleanUrl=new URL(legacyPaths[location.pathname],location.origin);cleanUrl.search=location.search;cleanUrl.hash=location.hash;history.replaceState(history.state,'',cleanUrl.href);}
+
+// Legacy resources URLs lead to the consolidated catalogue when host redirects are unavailable.
+if(location.pathname==='/resources'||location.pathname==='/resources.html'){location.replace('/products'+location.search);}
